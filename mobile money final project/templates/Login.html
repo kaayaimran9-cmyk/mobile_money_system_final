@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if dashboard %}Account dashboard{% else %}Login{% endif %} | Mobile Money</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="page-login">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-list" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    {% if dashboard %}
+        <main class="dashboard">
+            <header class="dashboard-header">
+                <div>
+                    <p class="dashboard-kicker">MOBILE MONEY ACCOUNT</p>
+                    <h1>Welcome, {{ customer.first_name if customer else '' }} {{ customer.last_name if customer else account.customer }}</h1>
+                    <p class="dashboard-contact">Account contact <strong>{{ account.contact }}</strong></p>
+                    <p class="session-time">Session time <strong id="session-timer" role="timer" aria-live="off">00:00:00</strong></p>
+                </div>
+                <a class="logout-link" href="{{ url_for('logout') }}">Log out <span aria-hidden="true">&raquo;</span></a>
+            </header>
+            <section class="balance-card" aria-label="Account balance">
+                <div>
+                    <p class="balance-label">AVAILABLE BALANCE</p>
+                    <div class="balance-value-row">
+                        <p class="balance-amount"><span>UGX</span> <strong id="balance-value" data-visible-value="{{ "{:,.0f}".format(account.account_balance|float) }}">{{ "{:,.0f}".format(account.account_balance|float) }}</strong></p>
+                        <button class="balance-toggle" id="balance-toggle" type="button" aria-label="Hide balance" aria-pressed="false" title="Hide balance">
+                            <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle class="eye-pupil" cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <span class="balance-mark" aria-hidden="true">MM</span>
+                <span class="balance-chip" aria-hidden="true"></span>
+            </section>
+            <section class="services-section">
+                <div class="section-heading"><p class="dashboard-kicker">YOUR ACCOUNT</p><h2>What would you like to do?</h2></div>
+                <nav class="service-grid" aria-label="Account services">
+                    <a class="service-card transfer-card" href="{{ url_for('transfer') }}"><span class="service-icon transfer-icon" aria-hidden="true"><svg class="phone-send" viewBox="0 0 40 40" focusable="false"><rect class="phone-body" x="8" y="4" width="17" height="31" rx="3"/><path class="phone-speaker" d="M14 8h5"/><circle class="phone-button" cx="16.5" cy="30.5" r="1"/><path class="send-arrow" d="M20 21l13-13m-9 0h9v9"/></svg></span><span class="service-title">Transfer money</span><span class="service-description">Send funds to another account</span><span class="service-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="service-card deposit-card" href="{{ url_for('deposit') }}"><span class="service-icon" aria-hidden="true">+</span><span class="service-title">Deposit</span><span class="service-description">Add money to your balance</span><span class="service-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="service-card withdraw-card" href="{{ url_for('withdraw') }}"><span class="service-icon" aria-hidden="true">&minus;</span><span class="service-title">Withdraw</span><span class="service-description">Take money out of your account</span><span class="service-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="service-card merchant-card" href="{{ url_for('merchant') }}"><span class="service-icon" aria-hidden="true">&#36;</span><span class="service-title">Merchant payment</span><span class="service-description">Pay using a merchant code</span><span class="service-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="service-card history-card" href="{{ url_for('payments') }}"><span class="service-icon" aria-hidden="true">&#8635;</span><span class="service-title">Payment history</span><span class="service-description">Review your recent transactions</span><span class="service-arrow" aria-hidden="true">&rarr;</span></a>
+                </nav>
+            </section>
+        </main>
+    {% else %}
+        <h1>Login</h1>
+        <form method="post" action="{{ url_for('login') }}">
+            <label for="contact">Contact:</label>
+            <input id="contact" name="contact" type="tel" autocomplete="tel" required>
+            <br><br>
+            <label for="pin">PIN:</label>
+            <input id="pin" name="pin" type="password" autocomplete="current-password" required>
+            <br><br>
+            <button type="submit">Login</button>
+        </form>
+        <p><a href="{{ url_for('home') }}">Home</a></p>
+    {% endif %}
+</body>
+</html>

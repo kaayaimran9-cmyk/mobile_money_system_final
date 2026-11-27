@@ -1,0 +1,44 @@
+{
+    "Customer_ 001 ": {
+        "contact": "0750",
+        "customer": "imran",
+        "pin": "123",
+        "account_balance": 37275
+    },
+    "Customer_ 002 ": {
+        "contact": "0751",
+        "customer": "derix",
+        "pin": "1234",
+        "account_balance": 24644
+    },
+    "Customer_ 003 ": {
+        "contact": "0753",
+        "customer": "kijama",
+        "pin": "123456",
+        "account_balance": 2000
+    },
+    "Customer_ 004 ": {
+        "contact": "0754",
+        "customer": "nabil",
+        "pin": "222",
+        "account_balance": 5900
+    },
+    "Customer_ 005 ": {
+        "contact": "0755",
+        "customer": "shafiki",
+        "pin": "111",
+        "account_balance": 30000
+    },
+    "Customer_ 006 ": {
+        "contact": "07599",
+        "customer": "test2",
+        "pin": "9090",
+        "account_balance": 0
+    },
+    "Customer_ 007 ": {
+        "contact": "0777",
+        "customer": "Briton",
+        "pin": "4444",
+        "account_balance": 40000
+    }
+}

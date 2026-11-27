@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="page-register-account">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-list" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <main class="page-content">
+    <h1>Register Account</h1>
+    <form method="post" action="{{ url_for('register_account') }}">
+        <label>First name: <input name="first_name" required></label>
+        <br><br>
+        <label>Last name: <input name="last_name" required></label>
+        <br><br>
+        <label>Contact: <input name="contact" type="tel" required></label>
+        <br><br>
+        <label>Create PIN: <input name="pin" type="password" required></label>
+        <br><br>
+        <button type="submit">Save</button>
+    </form>
+    <h2>Registered Accounts</h2>
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Account holder</th>
+                <th>Contact</th>
+                <th>Balance (UGX)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+                <tr>
+                    <td>{{ account.customer }}</td>
+                    <td>{{ account.contact }}</td>
+                    <td>{{ account.account_balance }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3">No accounts registered yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{{ url_for('home') }}">Home</a></p>
+    </main>
+</body>
+</html>

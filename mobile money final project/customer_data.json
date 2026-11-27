@@ -1,0 +1,65 @@
+{
+    "Customer_ 001 ": {
+        "first_name": "kaaya",
+        "last_name": "imran",
+        "date_of_birth": "643",
+        "gender": "male",
+        "address": "abjsa"
+    },
+    "Customer_ 002 ": {
+        "first_name": "hunks",
+        "last_name": "derix",
+        "date_of_birth": "23",
+        "gender": "male",
+        "address": "jgsd"
+    },
+    "Customer_ 003 ": {
+        "first_name": "saidi",
+        "last_name": "kijama",
+        "date_of_birth": "2026-10-27",
+        "gender": "male",
+        "address": "fjhfjefd"
+    },
+    "Customer_ 004 ": {
+        "first_name": "ssekamatte",
+        "last_name": "nabil",
+        "date_of_birth": "1996-02-01",
+        "gender": "male",
+        "address": "kampala"
+    },
+    "Customer_ 005 ": {
+        "first_name": "walusimbi",
+        "last_name": "shafiki",
+        "date_of_birth": "2000-02-18",
+        "gender": "male",
+        "address": "kayunga"
+    },
+    "Customer_ 006 ": {
+        "first_name": "kalanzi",
+        "last_name": "paul",
+        "date_of_birth": "2026-11-05",
+        "gender": "male",
+        "address": "buddo"
+    },
+    "Customer_ 007 ": {
+        "first_name": "test1",
+        "last_name": "test2",
+        "date_of_birth": "2026-11-06",
+        "gender": "male",
+        "address": "kawempe"
+    },
+    "Customer_ 008 ": {
+        "first_name": "mr",
+        "last_name": "musa",
+        "date_of_birth": "2026-11-13",
+        "gender": "male",
+        "address": "kinaawa"
+    },
+    "Customer_ 009 ": {
+        "first_name": "Okumu",
+        "last_name": "Briton",
+        "date_of_birth": "2001-12-05",
+        "gender": "male",
+        "address": "Busia"
+    }
+}

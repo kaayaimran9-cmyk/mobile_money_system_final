@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="page-payments">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-list" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <main class="page-content">
+    <h1>Payments</h1>
+    {% if records %}
+        <div class="table-scroll"><table class="transaction-table">
+            <caption>Recent account activity</caption>
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Amount (UGX)</th>
+                    <th>Details</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                    <tr>
+                        <td><span class="transaction-type">{{ row.type }}</span></td>
+                        <td class="transaction-amount">UGX {{ "{:,.0f}".format(row.amount|float) }}</td>
+                        <td>{{ row.details }}</td>
+                        <td class="transaction-time">{{ row.time }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table></div>
+    {% else %}
+        <p>No transactions yet.</p>
+    {% endif %}
+    <p><a href="{{ url_for('dashboard') }}">Back</a></p>
+    </main>
+</body>
+</html>

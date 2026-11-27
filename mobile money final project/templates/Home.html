@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Money</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="page-home">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-list" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <main class="home-hero">
+        <p class="home-kicker">SIMPLE AND SECURE</p>
+        <h1>Mobile money, made easy.</h1>
+        <p class="home-description">Manage your money in one place. Create your customer profile or account, then sign in to access transfers, deposits, withdrawals, merchant payments and transaction history.</p>
+        <h2>GET STARTED</h2>
+        <nav class="home-actions" aria-label="Get started">
+            <a class="home-action" href="{{ url_for('register_customer') }}"><strong>Register customer</strong><span>Create your customer profile</span></a>
+            <a class="home-action" href="{{ url_for('register_account') }}"><strong>Register account</strong><span>Set up your mobile money account</span></a>
+            <a class="home-action" href="{{ url_for('login') }}"><strong>Log in</strong><span>Continue to your dashboard</span></a>
+        </nav>
+    </main>
+</body>
+</html>

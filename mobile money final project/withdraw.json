@@ -1,0 +1,42 @@
+{
+    "Withdraw_ 001 ": {
+        "contact": "0750",
+        "withdraw_amount": 3000,
+        "time": "2026-11-13 11:06:10.949028"
+    },
+    "Withdraw_ 002 ": {
+        "contact": "0750",
+        "withdraw_amount": 14000,
+        "time": "2026-11-17 11:18:06.538822"
+    },
+    "Withdraw_ 003 ": {
+        "contact": "0750",
+        "withdraw_amount": 2000,
+        "time": "2026-11-17 12:07:48.933843"
+    },
+    "Withdraw_ 004 ": {
+        "contact": "0750",
+        "withdraw_amount": 1000,
+        "time": "2026-11-17 14:22:58.464603"
+    },
+    "Withdraw_ 005 ": {
+        "contact": "0754",
+        "withdraw_amount": 1000,
+        "time": "2026-11-18 09:32:59.957021"
+    },
+    "Withdraw_ 006 ": {
+        "contact": "0750",
+        "withdraw_amount": 1000,
+        "time": "2026-11-18 10:24:50.023533"
+    },
+    "Withdraw_ 007 ": {
+        "contact": "0750",
+        "withdraw_amount": 1000,
+        "time": "2026-11-18 10:25:00.471058"
+    },
+    "Withdraw_ 008 ": {
+        "contact": "0750",
+        "withdraw_amount": 1000,
+        "time": "2026-11-20 14:07:55.222796"
+    }
+}

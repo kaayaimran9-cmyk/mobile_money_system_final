@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merchant Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="page-merchant">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flash-list" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <main class="page-content">
+    <h1>Merchant Payment</h1>
+    <form method="post" action="{{ url_for('merchant') }}">
+        <label>Merchant code: <input name="merchant_code" required></label>
+        <br><br>
+        <label>Amount (UGX): <input name="amount" type="number" min="1" step="1" required></label>
+        <br><br>
+        <label>PIN: <input name="pin" type="password" required></label>
+        <br><br>
+        <button type="submit">Pay</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Back</a></p>
+    </main>
+</body>
+</html>
